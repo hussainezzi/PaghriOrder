@@ -3,6 +3,8 @@ import Header from "@/components/ui/header";
 import ProductGallery from "@/components/customer/product-gallery";
 import OrderForm from "@/components/customer/order-form";
 import OrderTracking from "@/components/customer/order-tracking";
+import whitePagriImage from '@assets/IMG_20250505_210321_1754937311928.jpg';
+import greenPagriImage from '@assets/IMG-20250420-WA0010_1754937312107.jpg';
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<"products" | "orders">("products");
@@ -19,16 +21,16 @@ export default function Home() {
           <div className="flex justify-center space-x-4">
             <div className="hidden md:block">
               <img 
-                src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" 
-                alt="Traditional Pakistani turbans" 
-                className="rounded-lg shadow-lg" 
+                src={whitePagriImage} 
+                alt="Traditional Pakistani pagri with white styling" 
+                className="rounded-lg shadow-lg w-72 h-48 object-cover" 
               />
             </div>
             <div className="hidden md:block">
               <img 
-                src="https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" 
-                alt="Green silk turban with gold details" 
-                className="rounded-lg shadow-lg" 
+                src={greenPagriImage} 
+                alt="Green pagri with gold embroidery details" 
+                className="rounded-lg shadow-lg w-72 h-48 object-cover" 
               />
             </div>
           </div>

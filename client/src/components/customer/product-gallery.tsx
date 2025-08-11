@@ -1,39 +1,48 @@
+import whitePagriImage from '@assets/IMG_20250505_210321_1754937311928.jpg';
+import redPagriCapImage from '@assets/IMG_20250429_212718_1754937312030.jpg';
+import pagriCollectionImage from '@assets/IMG_20250429_212714_1754937312069.jpg';
+import greenPagriImage from '@assets/IMG-20250420-WA0010_1754937312107.jpg';
+import greenPagriPattern1 from '@assets/IMG-20250420-WA0012_1754937312139.jpg';
+import greenPagriPattern2 from '@assets/IMG-20250420-WA0013_1754937312174.jpg';
+import greenPagriPattern3 from '@assets/IMG-20250420-WA0014_1754937312224.jpg';
+import greenPagriPattern4 from '@assets/IMG-20250420-WA0015_1754937312272.jpg';
+
 export default function ProductGallery() {
   const turbanImages = [
     {
-      src: "https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=250&h=200",
-      alt: "White cotton turban"
+      src: whitePagriImage,
+      alt: "White cotton pagri with traditional styling"
     },
     {
-      src: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=250&h=200",
-      alt: "Orange decorative turban"
+      src: redPagriCapImage,
+      alt: "Red and green embroidered pagri cap"
     },
     {
-      src: "https://pixabay.com/get/g154e1ef3d03ed51fd2215f26e593c2e56191e88b9665dc47e23d47ae7c1e5bfbcce38aeead26bd788c6494dfc37900a54543b4090cfb92a38e783feb27bd1221_1280.jpg",
-      alt: "Blue turban with silver details"
+      src: pagriCollectionImage,
+      alt: "Collection of colorful pagri caps with white wrapping"
     },
     {
-      src: "https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=250&h=200",
-      alt: "Green turban with gold embroidery"
+      src: greenPagriImage,
+      alt: "Green pagri with gold embroidery on Islamic pattern background"
     }
   ];
 
   const textilePatterns = [
     {
-      src: "https://pixabay.com/get/gde3c6e95f113fcb8724a5102eaf5ce06e47f4c1bbd6739234d8da7dac9fbdacd06fbec85aca863cf64a6f67d4603e6bca19f8952553cabeeccc6d8737afe97dc_1280.jpg",
-      alt: "Pakistani geometric textile pattern"
+      src: greenPagriPattern1,
+      alt: "Green pagri cap with intricate gold embroidery pattern"
     },
     {
-      src: "https://pixabay.com/get/g87c2c2cd0a067cfb8276eda783b138614c015a4cab33a2144bd1abeeb6d13e4fd451ab3397688c9bebe81fab81050333d901898d373ac1c04441f25766c5a698_1280.jpg",
-      alt: "Pakistani paisley pattern fabric"
+      src: greenPagriPattern2,
+      alt: "Traditional green pagri with detailed gold threadwork"
     },
     {
-      src: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=150",
-      alt: "Pakistani floral silk fabric"
+      src: greenPagriPattern3,
+      alt: "Premium green pagri cap with circular gold embroidery"
     },
     {
-      src: "https://pixabay.com/get/g59527cdf2abe590a02e20742f624c379a6abbf1e9be4e423059eb9017bd6bd987a74afac5804ff5381f7cda5d9b78c1cf3ccdc8dbdcc47d1bff217ff9b1c6738_1280.jpg",
-      alt: "Pakistani gold thread border pattern"
+      src: greenPagriPattern4,
+      alt: "Handcrafted green pagri with traditional Pakistani patterns"
     }
   ];
 
@@ -41,7 +50,7 @@ export default function ProductGallery() {
     <div className="space-y-6">
       {/* Turban Styles */}
       <div className="bg-gray-100 rounded-xl p-6 pattern-border">
-        <h4 className="text-xl font-semibold mb-4 text-pakistan-600">Featured Turban Styles</h4>
+        <h4 className="text-xl font-semibold mb-4 text-pakistan-600">Featured Pagri Styles</h4>
         <div className="grid grid-cols-2 gap-4">
           {turbanImages.map((image, index) => (
             <img
@@ -57,7 +66,7 @@ export default function ProductGallery() {
 
       {/* Textile Patterns */}
       <div className="bg-cultural-cream rounded-xl p-6">
-        <h4 className="text-xl font-semibold mb-4 text-pakistan-600">Premium Fabrics & Patterns</h4>
+        <h4 className="text-xl font-semibold mb-4 text-pakistan-600">Premium Pagri Caps & Embroidery</h4>
         <div className="grid grid-cols-2 gap-4">
           {textilePatterns.map((pattern, index) => (
             <img
