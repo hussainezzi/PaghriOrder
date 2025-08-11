@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { Link } from "wouter";
+import { Shield } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import Header from "@/components/ui/header";
 import ProductGallery from "@/components/customer/product-gallery";
 import OrderForm from "@/components/customer/order-form";
@@ -86,6 +89,27 @@ export default function Home() {
           <OrderTracking />
         </section>
       )}
+      
+      {/* Admin Access Footer */}
+      <footer className="bg-pakistan-700 text-white py-8 mt-16">
+        <div className="container mx-auto px-4 text-center">
+          <div className="border-t border-pakistan-500 pt-6">
+            <p className="text-cultural-cream mb-4">Business Owner?</p>
+            <Link href="/admin">
+              <Button 
+                className="bg-cultural-gold text-pakistan-600 hover:bg-yellow-400 font-semibold"
+                data-testid="button-admin-footer"
+              >
+                <Shield className="h-4 w-4 mr-2" />
+                Access Owner Dashboard
+              </Button>
+            </Link>
+            <p className="text-sm text-cultural-cream mt-4">
+              Manage orders, track production status, and view business analytics
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
