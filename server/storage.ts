@@ -149,7 +149,7 @@ export class MemStorage implements IStorage {
       totalPrice: insertOrder.totalPrice,
       advancePayment: insertOrder.advancePayment,
       paymentMethod: insertOrder.paymentMethod,
-      status: "pending",
+      status: "making",
       createdAt: new Date(),
       estimatedDelivery: "7-10 business days",
     };
@@ -185,20 +185,26 @@ export class MemStorage implements IStorage {
 
   async getOrderStats(): Promise<{
     totalOrders: number;
-    pendingOrders: number;
-    completedOrders: number;
+    makingOrders: number;
+    dryingOrders: number;
+    shippedOrders: number;
+    receivedOrders: number;
     revenue: number;
   }> {
     const orders = Array.from(this.orders.values());
     const totalOrders = orders.length;
-    const pendingOrders = orders.filter(o => o.status === "pending" || o.status === "in_progress").length;
-    const completedOrders = orders.filter(o => o.status === "completed").length;
+    const makingOrders = orders.filter(o => o.status === "making").length;
+    const dryingOrders = orders.filter(o => o.status === "drying").length;
+    const shippedOrders = orders.filter(o => o.status === "shipped").length;
+    const receivedOrders = orders.filter(o => o.status === "received").length;
     const revenue = orders.reduce((sum, order) => sum + order.totalPrice, 0);
 
     return {
       totalOrders,
-      pendingOrders,
-      completedOrders,
+      makingOrders,
+      dryingOrders,
+      shippedOrders,
+      receivedOrders,
       revenue,
     };
   }

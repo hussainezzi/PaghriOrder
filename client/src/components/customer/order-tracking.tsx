@@ -25,10 +25,14 @@ export default function OrderTracking() {
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case "completed":
+      case "received":
         return <CheckCircle className="h-4 w-4 text-green-500" />;
-      case "in_progress":
-        return <Clock className="h-4 w-4 text-yellow-500" />;
+      case "shipped":
+        return <Clock className="h-4 w-4 text-purple-500" />;
+      case "drying":
+        return <Clock className="h-4 w-4 text-orange-500" />;
+      case "making":
+        return <Clock className="h-4 w-4 text-blue-500" />;
       default:
         return <Circle className="h-4 w-4 text-gray-300" />;
     }
@@ -36,24 +40,61 @@ export default function OrderTracking() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "completed":
-        return "bg-green-100 text-green-800";
-      case "in_progress":
-        return "bg-yellow-100 text-yellow-800";
-      case "pending":
+      case "making":
         return "bg-blue-100 text-blue-800";
+      case "drying":
+        return "bg-orange-100 text-orange-800";
+      case "shipped":
+        return "bg-purple-100 text-purple-800";
+      case "received":
+        return "bg-green-100 text-green-800";
       default:
         return "bg-gray-100 text-gray-800";
     }
   };
 
+  const getStatusLabel = (status: string) => {
+    switch (status) {
+      case "making":
+        return "Making";
+      case "drying":
+        return "Drying";
+      case "shipped":
+        return "Shipped";
+      case "received":
+        return "Received";
+      default:
+        return status;
+    }
+  };
+
   const getOrderTimeline = (status: string) => {
     const steps = [
-      { name: "Order Placed", completed: true },
-      { name: "Payment Confirmed", completed: true },
-      { name: "In Production", completed: status !== "pending" },
-      { name: "Quality Check", completed: status === "completed" },
-      { name: "Ready for Delivery", completed: status === "completed" },
+      { 
+        name: "Order Placed", 
+        completed: true,
+        description: "Your order has been received and payment confirmed"
+      },
+      { 
+        name: "Making", 
+        completed: ["making", "drying", "shipped", "received"].includes(status),
+        description: "Your pagri is being handcrafted by our skilled artisans"
+      },
+      { 
+        name: "Drying", 
+        completed: ["drying", "shipped", "received"].includes(status),
+        description: "Your pagri is being dried and prepared for final touches"
+      },
+      { 
+        name: "Shipped", 
+        completed: ["shipped", "received"].includes(status),
+        description: "Your pagri has been shipped and is on its way to you"
+      },
+      { 
+        name: "Received", 
+        completed: status === "received",
+        description: "Your pagri has been delivered successfully"
+      },
     ];
 
     return steps;
@@ -122,7 +163,7 @@ export default function OrderTracking() {
                           <p className="text-gray-600">Placed on {new Date(order.createdAt!).toLocaleDateString()}</p>
                         </div>
                         <Badge className={getStatusColor(order.status)} data-testid={`badge-order-status-${order.id}`}>
-                          {order.status.replace('_', ' ')}
+                          {getStatusLabel(order.status)}
                         </Badge>
                       </div>
                       
@@ -139,13 +180,24 @@ export default function OrderTracking() {
                         </div>
                         <div>
                           <h5 className="font-semibold mb-2">Order Timeline</h5>
-                          <div className="space-y-2">
+                          <div className="space-y-3">
                             {getOrderTimeline(order.status).map((step, index) => (
-                              <div key={index} className="flex items-center space-x-2">
-                                {getStatusIcon(step.completed ? "completed" : "pending")}
-                                <span className={`text-sm ${step.completed ? "text-gray-900" : "text-gray-400"}`}>
-                                  {step.name}
-                                </span>
+                              <div key={index} className="flex items-start space-x-3">
+                                <div className="flex-shrink-0 mt-0.5">
+                                  {step.completed ? (
+                                    <CheckCircle className="h-5 w-5 text-green-500" />
+                                  ) : (
+                                    <Circle className="h-5 w-5 text-gray-300" />
+                                  )}
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <p className={`text-sm font-medium ${step.completed ? "text-gray-900" : "text-gray-400"}`}>
+                                    {step.name}
+                                  </p>
+                                  <p className={`text-xs ${step.completed ? "text-gray-600" : "text-gray-400"}`}>
+                                    {step.description}
+                                  </p>
+                                </div>
                               </div>
                             ))}
                           </div>

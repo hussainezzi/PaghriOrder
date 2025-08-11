@@ -20,7 +20,7 @@ export const orders = pgTable("orders", {
   totalPrice: integer("total_price").notNull(),
   advancePayment: integer("advance_payment").notNull(),
   paymentMethod: text("payment_method").notNull(),
-  status: text("status").notNull().default("pending"),
+  status: text("status").notNull().default("making"),
   createdAt: timestamp("created_at").defaultNow(),
   estimatedDelivery: text("estimated_delivery"),
 });

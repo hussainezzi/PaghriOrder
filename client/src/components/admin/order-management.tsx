@@ -44,14 +44,44 @@ export default function OrderManagement() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "completed":
-        return "bg-green-100 text-green-800";
-      case "in_progress":
-        return "bg-yellow-100 text-yellow-800";
-      case "pending":
+      case "making":
         return "bg-blue-100 text-blue-800";
+      case "drying":
+        return "bg-orange-100 text-orange-800";
+      case "shipped":
+        return "bg-purple-100 text-purple-800";
+      case "received":
+        return "bg-green-100 text-green-800";
       default:
         return "bg-gray-100 text-gray-800";
+    }
+  };
+
+  const getStatusLabel = (status: string) => {
+    switch (status) {
+      case "making":
+        return "Making";
+      case "drying":
+        return "Drying";
+      case "shipped":
+        return "Shipped";
+      case "received":
+        return "Received";
+      default:
+        return status;
+    }
+  };
+
+  const getNextStatus = (currentStatus: string) => {
+    switch (currentStatus) {
+      case "making":
+        return "drying";
+      case "drying":
+        return "shipped";
+      case "shipped":
+        return "received";
+      default:
+        return null;
     }
   };
 
@@ -86,7 +116,7 @@ export default function OrderManagement() {
     <Card className="shadow-lg">
       <CardHeader>
         <div className="flex justify-between items-center">
-          <CardTitle className="text-xl font-bold text-pakistan-600">Recent Orders</CardTitle>
+          <CardTitle className="text-xl font-bold text-pakistan-600">Order Management & Tracking</CardTitle>
           <div className="flex space-x-2">
             <Button 
               size="sm"
@@ -128,7 +158,7 @@ export default function OrderManagement() {
                         Order #{order.id}
                       </h4>
                       <Badge className={getStatusColor(order.status)} data-testid={`order-status-${order.id}`}>
-                        {order.status.replace('_', ' ')}
+                        {getStatusLabel(order.status)}
                       </Badge>
                     </div>
                     <div className="grid md:grid-cols-3 gap-4 text-sm">
@@ -170,9 +200,10 @@ export default function OrderManagement() {
                             <SelectValue placeholder="Status" />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="pending">Pending</SelectItem>
-                            <SelectItem value="in_progress">In Progress</SelectItem>
-                            <SelectItem value="completed">Completed</SelectItem>
+                            <SelectItem value="making">Making</SelectItem>
+                            <SelectItem value="drying">Drying</SelectItem>
+                            <SelectItem value="shipped">Shipped</SelectItem>
+                            <SelectItem value="received">Received</SelectItem>
                           </SelectContent>
                         </Select>
                         <Button
@@ -186,14 +217,35 @@ export default function OrderManagement() {
                       </div>
                     ) : (
                       <>
+                        {getNextStatus(order.status) ? (
+                          <Button
+                            size="sm"
+                            className="bg-pakistan-600 hover:bg-pakistan-700"
+                            onClick={() => handleStatusUpdate(order.id, getNextStatus(order.status)!)}
+                            disabled={updateStatusMutation.isPending}
+                            data-testid={`button-next-status-${order.id}`}
+                          >
+                            <RefreshCw className="h-3 w-3 mr-1" />
+                            Move to {getStatusLabel(getNextStatus(order.status)!)}
+                          </Button>
+                        ) : (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled
+                            data-testid={`button-completed-${order.id}`}
+                          >
+                            Order Complete
+                          </Button>
+                        )}
                         <Button
                           size="sm"
-                          className="bg-green-600 hover:bg-green-700"
+                          className="bg-cultural-gold hover:bg-yellow-500 text-pakistan-600"
                           onClick={() => setSelectedOrderId(order.id)}
-                          data-testid={`button-update-status-${order.id}`}
+                          data-testid={`button-custom-status-${order.id}`}
                         >
                           <RefreshCw className="h-3 w-3 mr-1" />
-                          Update Status
+                          Custom Status
                         </Button>
                         <Button
                           variant="outline"
