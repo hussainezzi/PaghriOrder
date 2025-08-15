@@ -16,8 +16,12 @@ export default function OrderManagement() {
 
   const { data: orders, isLoading } = useQuery({
     queryKey: ["/api/orders"],
-    refetchInterval: 10000, // Refetch every 10 seconds
+    refetchInterval: 5000, // Refetch every 5 seconds for better real-time updates
+    staleTime: 0, // Always consider data stale to force fresh requests
+    gcTime: 0, // Don't cache data
   });
+
+
 
   const updateStatusMutation = useMutation({
     mutationFn: async ({ orderId, status }: { orderId: string; status: string }) => {

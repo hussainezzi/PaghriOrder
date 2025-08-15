@@ -1,12 +1,25 @@
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
-import { ShoppingBag, Clock, CheckCircle, TrendingUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ShoppingBag, Clock, CheckCircle, TrendingUp, RefreshCw } from "lucide-react";
+import { queryClient } from "@/lib/queryClient";
 
 export default function DashboardStats() {
-  const { data: stats, isLoading } = useQuery({
+  const { data: stats, isLoading, refetch } = useQuery({
     queryKey: ["/api/stats"],
-    refetchInterval: 30000, // Refetch every 30 seconds
+    refetchInterval: 5000, // Refetch every 5 seconds for better real-time updates
+    staleTime: 0, // Always consider data stale to force fresh requests
+    gcTime: 0, // Don't cache data
   });
+
+
+
+  const handleManualRefresh = async () => {
+    // Clear cache and refetch
+    await queryClient.invalidateQueries({ queryKey: ["/api/stats"] });
+    await queryClient.invalidateQueries({ queryKey: ["/api/orders"] });
+    await refetch();
+  };
 
   if (isLoading) {
     return (
@@ -65,6 +78,19 @@ export default function DashboardStats() {
   return (
     <div className="bg-white p-6 border-b">
       <div className="container mx-auto">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-xl font-bold text-pakistan-600">Dashboard Statistics</h2>
+          <Button
+            onClick={handleManualRefresh}
+            size="sm"
+            variant="outline"
+            className="flex items-center space-x-2"
+            data-testid="button-refresh-stats"
+          >
+            <RefreshCw className="h-4 w-4" />
+            <span>Refresh Data</span>
+          </Button>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           {statCards.map((stat) => (
             <Card key={stat.title} className={stat.bgColor}>
